@@ -38,25 +38,37 @@ function addNewField(element: FormElement) {
 
 <template>
   <div class="p-6">
-    <h2 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">
-      Add Form Elements
-    </h2>
-    <div class="grid grid-cols-1 gap-3">
+    <div class="flex items-center gap-3 mb-8">
+      <router-link to="/" class="group flex items-baseline">
+        <span class="text-2xl font-black text-gray-900 tracking-tighter">Zyn</span>
+        <span class="text-2xl font-light italic text-indigo-600 tracking-tight">form</span>
+      </router-link>
+      <div class="h-4 w-px bg-gray-200 mx-1"></div>
+      <div>
+        <h2 class="text-xs font-black text-gray-400 uppercase tracking-widest leading-none">Toolbox</h2>
+        <p class="text-[8px] text-indigo-400 font-bold uppercase mt-1">Add Elements</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4">
       <button
         v-for="element in formElements"
         :key="element.type"
         @click="addNewField(element)"
-        class="flex items-center gap-3 p-3 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-lg shadow-sm hover:border-indigo-500 hover:text-indigo-600 transition-all group"
+        class="flex items-center gap-4 p-4 text-sm font-bold text-gray-700 bg-white border border-gray-200 rounded-2xl shadow-sm hover:border-indigo-500 hover:text-indigo-600 hover:shadow-xl hover:shadow-indigo-50 transition-all duration-300 group relative overflow-hidden active:scale-95"
       >
-        <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-md bg-indigo-50 text-indigo-500 group-hover:bg-indigo-100 group-hover:text-indigo-600">
+        <div class="absolute inset-0 bg-gradient-to-br from-indigo-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div :class="['flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-xl bg-gray-50 text-gray-400 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300 relative z-10']">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="element.icon" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" :d="element.icon" />
           </svg>
         </div>
-        <span>{{ element.label }}</span>
-        <svg class="ml-auto w-4 h-4 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-        </svg>
+        <span class="relative z-10">{{ element.label }}</span>
+        <div class="ml-auto relative z-10">
+          <svg class="w-4 h-4 text-indigo-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4" />
+          </svg>
+        </div>
       </button>
     </div>
   </div>

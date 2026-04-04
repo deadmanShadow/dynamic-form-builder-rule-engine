@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { useFormStore } from '../stores/form';
 import type { Option } from '../types/form';
+import EmptyState from './EmptyState.vue';
 
 const formStore = useFormStore();
 const field = computed(() => formStore.selectedField);
@@ -38,15 +39,13 @@ function updateOption(index: number, updates: Partial<Option>) {
 
 <template>
   <div class="p-6">
-    <div v-if="!field" class="flex flex-col items-center justify-center py-20 text-center">
-      <svg class="w-12 h-12 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-      </svg>
-      <p class="text-gray-500 font-medium">No field selected</p>
-      <p class="text-gray-400 text-sm mt-1">Click a field in the builder to edit its properties.</p>
-    </div>
+    <EmptyState 
+      v-if="!field"
+      title="No field selected"
+      description="Click on any field in the canvas to customize its behavior and appearance."
+    />
 
-    <div v-else class="space-y-6">
+    <div v-else class="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500">
       <header class="flex justify-between items-center border-b border-gray-100 pb-4">
         <h2 class="text-lg font-bold text-gray-900">Field Properties</h2>
         <span class="px-2 py-1 text-xs font-bold bg-indigo-50 text-indigo-600 rounded uppercase tracking-wider">
@@ -95,6 +94,19 @@ function updateOption(index: number, updates: Partial<Option>) {
             class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
           />
           <label :for="'req-' + field.id" class="text-sm font-medium text-gray-700">Required Field</label>
+        </div>
+
+        <div class="pt-2">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Assign to Step</label>
+          <select
+            :value="field.stepId"
+            @change="e => updateField({ stepId: (e.target as HTMLSelectElement).value })"
+            class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm"
+          >
+            <option v-for="step in formStore.sortedSteps" :key="step.id" :value="step.id">
+              {{ step.title }}
+            </option>
+          </select>
         </div>
       </div>
 

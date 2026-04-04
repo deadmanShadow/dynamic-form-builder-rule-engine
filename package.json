@@ -1,5 +1,5 @@
 {
-  "name": "advance-dynamic-form-builder-rule-engine",
+  "name": "zynform",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -12,6 +12,8 @@
     "@tailwindcss/postcss": "^4.2.2",
     "@tailwindcss/vite": "^4.2.2",
     "autoprefixer": "^10.4.27",
+    "gsap": "^3.14.2",
+    "lucide-vue-next": "^1.0.0",
     "pinia": "^3.0.4",
     "postcss": "^8.5.8",
     "tailwindcss": "^4.2.2",

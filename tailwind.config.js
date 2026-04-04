@@ -5,7 +5,13 @@ export default {
     "./src/**/*.{vue,js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        sans: ['"Audiowide"', 'cursive'],
+        serif: ['"Audiowide"', 'cursive'],
+        mono: ['"Audiowide"', 'cursive'],
+      },
+    },
   },
   plugins: [],
 }

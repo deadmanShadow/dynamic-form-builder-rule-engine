@@ -9,48 +9,45 @@ export function generateZodSchema(fields: FormField[]) {
 
     switch (field.type) {
       case 'text':
-        validator = z.string({
-          required_error: `${field.label} is required`,
-          invalid_type_error: `${field.label} must be a string`,
-        });
+        validator = z.string();
         if (field.required) {
           validator = (validator as z.ZodString).min(1, { message: `${field.label} is required` });
         } else {
-          validator = validator.optional().or(z.literal(''));
+          validator = validator.optional().or(z.literal('').nullable());
         }
         break;
 
       case 'number':
-        validator = z.number({
-          required_error: `${field.label} is required`,
-          invalid_type_error: `${field.label} must be a number`,
-        });
-        if (!field.required) {
+        validator = z.preprocess(
+          (val) => (val === '' || val === null ? undefined : Number(val)),
+          z.number()
+        );
+        if (field.required) {
+          validator = validator.refine((val) => val !== undefined && val !== null, {
+            message: `${field.label} is required`,
+          });
+        } else {
           validator = validator.optional().nullable();
         }
         break;
 
       case 'select':
-        validator = z.string({
-          required_error: `${field.label} is required`,
-        });
+        validator = z.string();
         if (field.required) {
           validator = (validator as z.ZodString).min(1, { message: `${field.label} is required` });
         } else {
-          validator = validator.optional().or(z.literal(''));
+          validator = validator.optional().or(z.literal('').nullable());
         }
         break;
 
       case 'checkbox':
-        validator = z.boolean({
-          required_error: `${field.label} is required`,
-        });
+        validator = z.boolean();
         if (field.required) {
           validator = (validator as z.ZodBoolean).refine(val => val === true, {
             message: `${field.label} must be checked`,
           });
         } else {
-          validator = validator.optional();
+          validator = validator.optional().nullable();
         }
         break;
 

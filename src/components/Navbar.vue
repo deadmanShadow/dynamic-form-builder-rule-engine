@@ -1,24 +1,109 @@
+<script setup lang="ts">
+import { ref } from 'vue';
+import { useRoute } from 'vue-router';
+import { Menu, X } from 'lucide-vue-next';
+
+const route = useRoute();
+const isMenuOpen = ref(false);
+
+const links = [
+  { name: 'Home', path: '/' },
+  { name: 'Builder', path: '/builder' },
+  { name: 'Preview', path: '/preview' },
+];
+</script>
+
 <template>
-  <nav class="bg-white border-b border-gray-200 h-16 flex items-center shadow-sm z-50 sticky top-0">
-    <div class="container mx-auto px-6 flex justify-between items-center">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-          </svg>
-        </div>
-        <router-link to="/" class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-indigo-800">
-          FormEngine
+  <nav 
+    class="h-20 flex items-center z-50 sticky top-0 transition-all duration-300"
+    :class="[
+      $route.path === '/' 
+        ? 'bg-gray-950 border-none' 
+        : 'bg-white/80 backdrop-blur-xl border-b border-gray-100 shadow-sm'
+    ]"
+  >
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full flex justify-between items-center">
+      <div class="flex items-center">
+        <router-link to="/" class="group flex items-center">
+          <div class="flex items-baseline gap-0.5">
+            <span 
+              class="text-2xl sm:text-3xl font-black tracking-tighter transition-all duration-500 group-hover:scale-105"
+              :class="$route.path === '/' ? 'text-white' : 'text-gray-950'"
+            >
+              Zyn
+            </span>
+            <span 
+              class="text-2xl sm:text-3xl font-light italic tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-blue-500 transition-all duration-500 group-hover:tracking-widest"
+            >
+              form
+            </span>
+          </div>
+          <div class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse mt-2 ml-1"></div>
         </router-link>
       </div>
-      <div class="flex items-center gap-6">
-        <router-link to="/" class="text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors" active-class="text-indigo-600">Home</router-link>
-        <router-link to="/builder" class="text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors" active-class="text-indigo-600 border-b-2 border-indigo-600 py-5">Builder</router-link>
-        <router-link to="/preview" class="text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors" active-class="text-indigo-600 border-b-2 border-indigo-600 py-5">Preview</router-link>
+
+      <!-- Desktop Nav -->
+      <div 
+        class="hidden md:flex items-center gap-1 p-1.5 rounded-2xl border"
+        :class="$route.path === '/' ? 'bg-white/5 border-white/5' : 'bg-gray-50 border-gray-100'"
+      >
+        <router-link 
+          v-for="link in links" 
+          :key="link.path"
+          :to="link.path" 
+          class="px-6 py-2.5 text-xs font-black uppercase tracking-widest transition-all rounded-xl"
+          :class="[
+            $route.path === link.path 
+              ? 'bg-indigo-600 text-white shadow-lg' 
+              : ($route.path === '/' ? 'text-gray-400 hover:text-white' : 'text-gray-400 hover:text-gray-600')
+          ]"
+        >
+          {{ link.name }}
+        </router-link>
       </div>
+
+      <!-- Mobile Menu Button -->
+      <button 
+        @click="isMenuOpen = !isMenuOpen"
+        class="md:hidden p-2 rounded-xl transition-colors"
+        :class="$route.path === '/' ? 'text-white hover:bg-white/10' : 'text-gray-900 hover:bg-gray-100'"
+      >
+        <Menu v-if="!isMenuOpen" class="w-6 h-6" />
+        <X v-else class="w-6 h-6" />
+      </button>
     </div>
+
+    <!-- Mobile Nav Overlay -->
+    <Transition
+      enter-active-class="transition duration-300 ease-out"
+      enter-from-class="opacity-0 -translate-y-4"
+      enter-to-class="opacity-100 translate-y-0"
+      leave-active-class="transition duration-200 ease-in"
+      leave-from-class="opacity-100 translate-y-0"
+      leave-to-class="opacity-0 -translate-y-4"
+    >
+      <div 
+        v-if="isMenuOpen" 
+        class="absolute top-20 left-0 w-full border-b md:hidden z-40 backdrop-blur-2xl shadow-2xl"
+        :class="$route.path === '/' ? 'bg-gray-950/95 border-white/5' : 'bg-white/95 border-gray-100'"
+      >
+        <div class="flex flex-col p-6 gap-4">
+          <router-link 
+            v-for="link in links" 
+            :key="link.path"
+            :to="link.path" 
+            @click="isMenuOpen = false"
+            class="px-6 py-4 text-sm font-black uppercase tracking-widest transition-all rounded-2xl text-center"
+            :class="[
+              $route.path === link.path 
+                ? 'bg-indigo-600 text-white' 
+                : ($route.path === '/' ? 'text-gray-400 hover:text-white bg-white/5' : 'text-gray-400 hover:text-gray-900 bg-gray-50')
+            ]"
+          >
+            {{ link.name }}
+          </router-link>
+        </div>
+      </div>
+    </Transition>
   </nav>
 </template>
-
-<script setup lang="ts">
-</script>

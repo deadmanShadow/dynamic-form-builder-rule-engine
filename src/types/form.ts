@@ -14,19 +14,39 @@ export interface FormField {
   defaultValue?: any;
   options?: Option[]; // For select type
   required?: boolean;
+  stepId?: string; // Which step this field belongs to
 }
+
+export type ConditionOperator = 'equals' | 'not_equals' | 'greater_than' | 'less_than' | 'contains';
+
+export interface Condition {
+  id: string;
+  fieldId: string; // The field to check
+  operator: ConditionOperator;
+  value: any; // The value to compare against
+}
+
+export type RuleAction = 'show' | 'hide' | 'set_value';
+export type LogicalOperator = 'AND' | 'OR';
 
 export interface FormRule {
   id: string;
-  fieldId: string;
-  condition: 'equals' | 'not_equals' | 'greater_than' | 'less_than';
-  value: any;
-  action: 'show' | 'hide' | 'set_value';
-  targetFieldId: string;
-  targetValue?: any;
+  logicalOperator: LogicalOperator;
+  conditions: Condition[];
+  action: RuleAction;
+  targetFieldId: string; // The field to apply the action to
+  targetValue?: any; // Used if action is 'set_value'
+}
+
+export interface FormStep {
+  id: string;
+  title: string;
+  description?: string;
+  order: number;
 }
 
 export interface FormSchema {
   fields: FormField[];
   rules: FormRule[];
+  steps: FormStep[];
 }
