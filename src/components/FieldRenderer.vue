@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import { useFormStore } from '../stores/form';
 import type { FormField } from '../types/form';
 
-defineProps<{
+const props = defineProps<{
   field: FormField;
 }>();
+
+const formStore = useFormStore();
 </script>
 
 <template>
@@ -24,6 +27,8 @@ defineProps<{
         type="text"
         :id="field.id"
         :placeholder="field.placeholder"
+        :value="formStore.formData[field.name]"
+        @input="e => formStore.updateFormData(field.name, (e.target as HTMLInputElement).value)"
         class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-gray-700"
       />
     </template>
@@ -34,6 +39,8 @@ defineProps<{
         type="number"
         :id="field.id"
         :placeholder="field.placeholder"
+        :value="formStore.formData[field.name]"
+        @input="e => formStore.updateFormData(field.name, Number((e.target as HTMLInputElement).value))"
         class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-gray-700"
       />
     </template>
@@ -42,6 +49,8 @@ defineProps<{
     <template v-else-if="field.type === 'select'">
       <select
         :id="field.id"
+        :value="formStore.formData[field.name]"
+        @change="e => formStore.updateFormData(field.name, (e.target as HTMLSelectElement).value)"
         class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-gray-700 appearance-none"
       >
         <option v-for="option in field.options" :key="option.value" :value="option.value">
@@ -56,6 +65,8 @@ defineProps<{
         <input
           type="checkbox"
           :id="field.id"
+          :checked="formStore.formData[field.name]"
+          @change="e => formStore.updateFormData(field.name, (e.target as HTMLInputElement).checked)"
           class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
         />
         <label :for="field.id" class="text-sm text-gray-600">

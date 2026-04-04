@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import FormSidebar from '../components/FormSidebar.vue';
 import FormCanvas from '../components/FormCanvas.vue';
+import FieldProperties from '../components/FieldProperties.vue';
 import { useFormStore } from '../stores/form';
 
 const formStore = useFormStore();
@@ -8,14 +9,14 @@ const formStore = useFormStore();
 
 <template>
   <div class="flex h-[calc(100vh-64px)] overflow-hidden bg-gray-50">
-    <!-- Sidebar -->
-    <aside class="w-80 flex-shrink-0 border-r border-gray-200 bg-white overflow-y-auto shadow-sm z-10">
+    <!-- Left Sidebar: Elements -->
+    <aside class="w-72 flex-shrink-0 border-r border-gray-200 bg-white overflow-y-auto shadow-sm z-10">
       <FormSidebar />
     </aside>
 
-    <!-- Main Content -->
+    <!-- Main Content: Canvas -->
     <main class="flex-grow p-8 overflow-y-auto">
-      <div class="max-w-3xl mx-auto">
+      <div class="max-w-2xl mx-auto">
         <header class="mb-8 flex justify-between items-end">
           <div>
             <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Form Builder</h1>
@@ -32,10 +33,15 @@ const formStore = useFormStore();
           </button>
         </header>
 
-        <section class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 min-h-[400px]">
+        <section class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 min-h-[500px]">
           <FormCanvas />
         </section>
       </div>
     </main>
+
+    <!-- Right Sidebar: Properties -->
+    <aside class="w-80 flex-shrink-0 border-l border-gray-200 bg-white overflow-y-auto shadow-sm z-10">
+      <FieldProperties />
+    </aside>
   </div>
 </template>
