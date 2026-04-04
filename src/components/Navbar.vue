@@ -2,12 +2,15 @@
 import { ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { Menu, X } from 'lucide-vue-next';
+import { useFormStore } from '../stores/form';
 
 const route = useRoute();
+const formStore = useFormStore();
 const isMenuOpen = ref(false);
 
 const links = [
   { name: 'Home', path: '/' },
+  { name: 'Doc', path: '#', isAction: true },
   { name: 'Builder', path: '/builder' },
   { name: 'Preview', path: '/preview' },
 ];
@@ -47,19 +50,30 @@ const links = [
         class="hidden md:flex items-center gap-1 p-1.5 rounded-2xl border"
         :class="$route.path === '/' ? 'bg-white/5 border-white/5' : 'bg-gray-50 border-gray-100'"
       >
-        <router-link 
-          v-for="link in links" 
-          :key="link.path"
-          :to="link.path" 
-          class="px-6 py-2.5 text-xs font-black uppercase tracking-widest transition-all rounded-xl"
-          :class="[
-            $route.path === link.path 
-              ? 'bg-indigo-600 text-white shadow-lg' 
-              : ($route.path === '/' ? 'text-gray-400 hover:text-white' : 'text-gray-400 hover:text-gray-600')
-          ]"
-        >
-          {{ link.name }}
-        </router-link>
+        <template v-for="link in links" :key="link.name">
+          <button 
+            v-if="link.isAction"
+            @click="formStore.toggleDocs(true)"
+            class="px-6 py-2.5 text-xs font-black uppercase tracking-widest transition-all rounded-xl"
+            :class="[
+              $route.path === '/' ? 'text-gray-400 hover:text-white' : 'text-gray-400 hover:text-gray-600'
+            ]"
+          >
+            {{ link.name }}
+          </button>
+          <router-link 
+            v-else
+            :to="link.path" 
+            class="px-6 py-2.5 text-xs font-black uppercase tracking-widest transition-all rounded-xl"
+            :class="[
+              $route.path === link.path 
+                ? 'bg-indigo-600 text-white shadow-lg' 
+                : ($route.path === '/' ? 'text-gray-400 hover:text-white' : 'text-gray-400 hover:text-gray-600')
+            ]"
+          >
+            {{ link.name }}
+          </router-link>
+        </template>
       </div>
 
       <!-- Mobile Menu Button -->
@@ -88,20 +102,31 @@ const links = [
         :class="$route.path === '/' ? 'bg-gray-950/95 border-white/5' : 'bg-white/95 border-gray-100'"
       >
         <div class="flex flex-col p-6 gap-4">
-          <router-link 
-            v-for="link in links" 
-            :key="link.path"
-            :to="link.path" 
-            @click="isMenuOpen = false"
-            class="px-6 py-4 text-sm font-black uppercase tracking-widest transition-all rounded-2xl text-center"
-            :class="[
-              $route.path === link.path 
-                ? 'bg-indigo-600 text-white' 
-                : ($route.path === '/' ? 'text-gray-400 hover:text-white bg-white/5' : 'text-gray-400 hover:text-gray-900 bg-gray-50')
-            ]"
-          >
-            {{ link.name }}
-          </router-link>
+          <template v-for="link in links" :key="link.name">
+            <button 
+              v-if="link.isAction"
+              @click="formStore.toggleDocs(true); isMenuOpen = false"
+              class="px-6 py-4 text-sm font-black uppercase tracking-widest transition-all rounded-2xl text-center"
+              :class="[
+                $route.path === '/' ? 'text-gray-400 hover:text-white bg-white/5' : 'text-gray-400 hover:text-gray-900 bg-gray-50'
+              ]"
+            >
+              {{ link.name }}
+            </button>
+            <router-link 
+              v-else
+              :to="link.path" 
+              @click="isMenuOpen = false"
+              class="px-6 py-4 text-sm font-black uppercase tracking-widest transition-all rounded-2xl text-center"
+              :class="[
+                $route.path === link.path 
+                  ? 'bg-indigo-600 text-white' 
+                  : ($route.path === '/' ? 'text-gray-400 hover:text-white bg-white/5' : 'text-gray-400 hover:text-gray-900 bg-gray-50')
+              ]"
+            >
+              {{ link.name }}
+            </router-link>
+          </template>
         </div>
       </div>
     </Transition>

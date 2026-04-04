@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 import { ref, computed, watch } from 'vue';
 import type { FormField, FormRule, FormStep, FormSchema } from '../types/form';
 import { v4 as uuidv4 } from 'uuid';
+import { toast } from 'vue-sonner';
 
 const STORAGE_KEY = 'form_builder_schema';
 const DATA_KEY = 'form_builder_data';
@@ -13,6 +14,7 @@ export const useFormStore = defineStore('form', () => {
   const steps = ref<FormStep[]>([{ id: 'default', title: 'Step 1', order: 0 }]);
   const formData = ref<Record<string, any>>({});
   const selectedFieldId = ref<string | null>(null);
+  const isDocsOpen = ref(false);
 
   // Load from localStorage
   const loadFromStorage = () => {
@@ -89,6 +91,10 @@ export const useFormStore = defineStore('form', () => {
     }
   }
 
+  function toggleDocs(open?: boolean) {
+    isDocsOpen.value = open !== undefined ? open : !isDocsOpen.value;
+  }
+
   function addStep() {
     const newStep: FormStep = {
       id: uuidv4(),
@@ -134,6 +140,12 @@ export const useFormStore = defineStore('form', () => {
   }
 
   function exportSchema() {
+    if (!fields.value || fields.value.length === 0) {
+      toast.error('Only Json file cannot be downloaded without adding something.', {
+        duration: 4000,
+      });
+      return;
+    }
     const schema: FormSchema = {
       fields: fields.value,
       rules: rules.value,
@@ -146,6 +158,10 @@ export const useFormStore = defineStore('form', () => {
     a.download = 'form-schema.json';
     a.click();
     URL.revokeObjectURL(url);
+    
+    toast.success('Schema exported successfully!', {
+      description: 'The JSON file has been downloaded to your machine.',
+    });
   }
 
   function importSchema(jsonStr: string) {
@@ -156,9 +172,12 @@ export const useFormStore = defineStore('form', () => {
       steps.value = parsed.steps || [{ id: 'default', title: 'Step 1', order: 0 }];
       formData.value = {}; // Reset data on new schema
       selectedFieldId.value = null;
+      toast.success('Schema imported successfully!');
     } catch (e) {
       console.error('Invalid schema JSON', e);
-      alert('Failed to import schema. Invalid JSON.');
+      toast.error('Import failed', {
+        description: 'The provided JSON file is invalid.',
+      });
     }
   }
 
@@ -181,6 +200,8 @@ export const useFormStore = defineStore('form', () => {
     updateFormData,
     clearForm,
     exportSchema,
-    importSchema
+    importSchema,
+    isDocsOpen,
+    toggleDocs
   };
 });

@@ -1,5 +1,13 @@
 <script setup lang="ts">
+import { storeToRefs } from 'pinia';
+import { Toaster } from 'vue-sonner';
+import 'vue-sonner/style.css';
 import Navbar from './components/Navbar.vue';
+import DocsModal from './components/DocsModal.vue';
+import { useFormStore } from './stores/form';
+
+const formStore = useFormStore();
+const { isDocsOpen } = storeToRefs(formStore);
 </script>
 
 <template>
@@ -7,7 +15,9 @@ import Navbar from './components/Navbar.vue';
     class="antialiased text-gray-900 min-h-screen transition-colors duration-300"
     :class="$route.path === '/' ? 'bg-gray-950' : 'bg-white'"
   >
+    <Toaster position="top-center" richColors />
     <Navbar />
+    <DocsModal :is-open="isDocsOpen" @close="isDocsOpen = false" />
     <RouterView v-slot="{ Component }">
       <transition 
         name="page" 

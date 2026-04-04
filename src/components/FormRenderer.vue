@@ -5,6 +5,7 @@ import FieldRenderer from './FieldRenderer.vue';
 import { generateZodSchema } from '../utils/validation';
 import { ZodError } from 'zod';
 import { getFieldVisibility } from '../utils/ruleEngine';
+import { toast } from 'vue-sonner';
 
 const formStore = useFormStore();
 const errors = ref<Record<string, string>>({});
@@ -89,10 +90,15 @@ const prevStep = () => {
 const handleSubmit = () => {
   if (validateStep()) {
     console.log('Final Form Data:', formStore.formData);
-    alert('Form submitted successfully! Check console for data.');
+    toast.success('Form submitted successfully!', {
+      description: 'Check console for data.',
+    });
     // Optional: Reset form or navigate away
   } else {
     console.warn('Form validation failed', errors.value);
+    toast.error('Form validation failed', {
+      description: 'Please check the errors in the form.',
+    });
   }
 };
 </script>

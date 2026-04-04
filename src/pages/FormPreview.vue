@@ -3,12 +3,10 @@ import { onMounted, ref } from 'vue';
 import { useFormStore } from '../stores/form';
 import FormRenderer from '../components/FormRenderer.vue';
 import LoadingOverlay from '../components/LoadingOverlay.vue';
-import DocsModal from '../components/DocsModal.vue';
 import gsap from 'gsap';
 
 const formStore = useFormStore();
 const isLoading = ref(true);
-const isDocsOpen = ref(false);
 
 onMounted(() => {
   setTimeout(() => {
@@ -22,7 +20,6 @@ onMounted(() => {
 <template>
   <div class="min-h-[calc(100vh-80px)] bg-gray-50/30 py-16 px-6 lg:px-8 relative">
     <LoadingOverlay v-if="isLoading" />
-    <DocsModal :is-open="isDocsOpen" @close="isDocsOpen = false" />
     
     <div class="max-w-6xl mx-auto space-y-12">
       <header class="preview-header text-center max-w-2xl mx-auto">
@@ -74,17 +71,10 @@ onMounted(() => {
             </div>
           </div>
 
-          <!-- Help Card -->
           <div class="bg-indigo-600 rounded-[2rem] p-8 text-white shadow-xl shadow-indigo-100 relative overflow-hidden">
             <div class="relative z-10">
               <h3 class="text-lg font-black mb-2 uppercase tracking-tight">Need help?</h3>
-              <p class="text-sm text-indigo-100 font-medium mb-6">Check out our guide on how to build complex multi-step forms with logic.</p>
-              <button 
-                @click="isDocsOpen = true"
-                class="w-full py-3 bg-white text-indigo-600 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg hover:bg-indigo-50 transition-all active:scale-95"
-              >
-                Documentation
-              </button>
+              <p class="text-sm text-indigo-100 font-medium">Check out our guide on how to build complex multi-step forms with logic in the Doc section.</p>
             </div>
             <!-- Decorative circle -->
             <div class="absolute -bottom-12 -right-12 w-32 h-32 bg-indigo-500 rounded-full blur-2xl opacity-50"></div>
